@@ -1,0 +1,31 @@
+void lcdputstr(char *ss) {
+    while (*ss != '\0') {
+        if (*ss == '\n') {
+            // Move to the next row and reset column to 0
+            current_row++;
+            current_column = 0;
+
+            // Wrap to the first row if row > 3
+            if (current_row > 3) {
+                current_row = 0;
+            }
+        } else {
+            // Print the character and move to the next column
+            lcdgotooxy(current_row, current_column);
+            lcdputch(*ss);
+            current_column++;
+
+            // If column exceeds 15, reset to 0 and move to the next row
+            if (current_column > 15) {
+                current_column = 0;
+                current_row++; // Move to the next row
+
+                // Wrap to the first row if row > 3
+                if (current_row > 3) {
+                    current_row = 0;
+                }
+            }
+        }
+        ss++; // Move to the next character in the string
+    }
+}
